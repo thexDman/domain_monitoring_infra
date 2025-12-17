@@ -13,11 +13,24 @@ resource "aws_instance" "group2-jenkins-master" {
     }
 }   
 
-resource "aws_instance" "group2-jenkins-agent" {
+resource "aws_instance" "group2-jenkins-agent-fe" {
     ami = var.os_ami
     instance_type = var.ec2_type
     subnet_id = aws_subnet.public.id
-    private_ip    = var.jenkins_agent_private_ip
+    private_ip    = var.jenkins_agent_private_ip_fe
+    key_name = aws_key_pair.group2_tf_public_key.key_name
+    vpc_security_group_ids = [aws_security_group.group2_tf_security_group.id]
+    tags = {
+        Name = "${var.group_name}-jenkins-agent"
+        Purpose = "agent"
+    }
+}   
+
+resource "aws_instance" "group2-jenkins-agent-be" {
+    ami = var.os_ami
+    instance_type = var.ec2_type
+    subnet_id = aws_subnet.public.id
+    private_ip    = var.jenkins_agent_private_ip_be
     key_name = aws_key_pair.group2_tf_public_key.key_name
     vpc_security_group_ids = [aws_security_group.group2_tf_security_group.id]
     tags = {

@@ -57,6 +57,10 @@ variable "jenkins_master_private_ip" {
     type = string
 }
 
-variable "jenkins_agent_private_ip" {
+variable "jenkins_agent_private_ip_fe" {
+    type = string
+}
+
+variable "jenkins_agent_private_ip_be" {
     type = string
 }
