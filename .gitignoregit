@@ -1,0 +1,6 @@
+.terraform/
+add
+.gitignoregit
+commit
+-m
+Ignore Terraform local files
