@@ -1,0 +1,2 @@
+jenkins_agent_node_name: "backend"
+jenkins_agent_labels: "backend"

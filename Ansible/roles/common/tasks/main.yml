@@ -1,4 +1,4 @@
-# common main.yml
+# common/tasks/main.yml
 
 - name: Update apt cache
   ansible.builtin.apt:
@@ -10,4 +10,21 @@
     name:
       - curl
       - git
+      - ca-certificates
+      - gnupg
+      - lsb-release
     state: present
+
+- name: Install Docker
+  ansible.builtin.shell: |
+    if ! command -v docker >/dev/null; then
+      curl -fsSL https://get.docker.com | sh
+    fi
+  args:
+    creates: /usr/bin/docker
+
+- name: Add ubuntu user to docker group
+  ansible.builtin.user:
+    name: ubuntu
+    groups: docker
+    append: yes

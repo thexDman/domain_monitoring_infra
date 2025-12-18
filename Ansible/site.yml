@@ -1,21 +1,63 @@
 ---
 - name: Apply common base config to all jenkins nodes
-  hosts: _master,_agent
+  hosts: purpose_master:purpose_fe_agent:purpose_be_agent
   become: yes
 
   roles:
     - common
 
-- name: Configure Jenkins master base (Docker)
-  hosts: _master
-  become: yes
+- name: Capture Jenkins master public IP
+  hosts: purpose_master
+  gather_facts: false
 
+  tasks:
+    - name: Set Jenkins public IP fact on master
+      set_fact:
+        jenkins_public_ip: "{{ ansible_host }}"
+
+    - name: Expose Jenkins IP to localhost
+      set_fact:
+        jenkins_public_ip: "{{ ansible_host }}"
+      delegate_to: localhost
+      delegate_facts: true
+
+- name: Configure GitHub webhook for FE
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    github_repo_full: "thexDman/domain_monitoring_frontend"
   roles:
+    - github_webhook
+
+- name: Configure GitHub webhook for BE
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    github_repo_full: "thexDman/domain_monitoring_backend"
+  roles:
+    - github_webhook
+
+- name: Setup Jenkins Master
+  hosts: purpose_master
+  become: yes
+  roles: 
     - jenkins_master
 
-- name: Configure Jenkins agent node
-  hosts: _agent
+- name: Setup frontend agent
+  hosts: purpose_fe_agent
   become: yes
-
+  vars:
+    jenkins_agent_node_name: "{{ jenkins_frontend_node_name }}"
   roles:
     - jenkins_agent
+
+- name: Setup backend agent
+  hosts: purpose_be_agent
+  become: yes
+  vars:
+    jenkins_agent_node_name: "{{ jenkins_backend_node_name }}"
+  roles:
+    - jenkins_agent
+

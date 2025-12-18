@@ -3,6 +3,7 @@ DOCKERHUB_USER: "{{ vault_dockerhub_user }}"
 DOCKERHUB_PASS: "{{ vault_dockerhub_pass }}"
 GITHUB_USER: "{{ vault_github_user }}"
 GITHUB_TOKEN: "{{ vault_github_token }}"
+GITHUB_WEBHOOK_SECRET: "{{ vault_github_webhook_secret }}"
 
 
 # Jenkins non-secret config
@@ -11,5 +12,6 @@ jenkins_container_name: jenkins-master
 jenkins_admin_user: "group2"
 
 # agent-specific
-jenkins_agent_node_name: "docker-slave-1"
+jenkins_frontend_node_name: "frontend"
+jenkins_backend_node_name: "backend"
 jenkins_agent_workdir: "/home/jenkins"
